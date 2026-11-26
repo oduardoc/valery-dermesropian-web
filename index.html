@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valery Dermesropian · Propuestas de web</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,Helvetica,Arial,sans-serif;color:#111;background:#fff;padding:48px 32px}
+  h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(32px,5vw,56px);margin-bottom:6px}
+  p.sub{color:#6f6b66;margin-bottom:36px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  a{color:inherit;text-decoration:none;display:block}
+  .im{aspect-ratio:16/10;overflow:hidden;background:#f3f2ef}
+  .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+  a:hover .im img{transform:scale(1.04)}
+  h2{font-size:18px;font-weight:600;margin-top:14px}
+  .d{font-size:14px;color:#6f6b66;margin-top:4px}
+</style>
+</head>
+<body>
+  <h1>Valery Dermesropian</h1>
+  <p class="sub">Propuestas de página web · prototipos</p>
+  <div class="opts">
+    <a href="opcion-1-acuarela/index.html">
+      <div class="im"><img src="opcion-1-acuarela/img/print-venezuela.jpg" alt="" /></div>
+      <h2>Opción 1 · Acuarela</h2>
+      <p class="d">Cálida y artesanal: papel crema, manchas de acuarela, tipografía caligráfica.</p>
+    </a>
+    <a href="opcion-2-editorial/index.html">
+      <div class="im"><img src="opcion-2-editorial/img/hero.jpg" alt="" /></div>
+      <h2>Opción 2 · Editorial</h2>
+      <p class="d">Minimalista en blanco y negro, fotos a pantalla completa, estilo casa de moda.</p>
+    </a>
+  </div>
+</body>
+</html>

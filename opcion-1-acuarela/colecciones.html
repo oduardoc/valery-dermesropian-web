@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Colecciones · Valery Dermesropian</title>
+<meta name="description" content="Resortwear artesanal, ilustrado a mano y hecho en Venezuela. Piezas a medida y envíos a todo el mundo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="announce">Envíos a todo el mundo <i class="long" style="font-style:normal"><span>✦</span> Piezas a medida <span>✦</span> Hecho a mano en Venezuela</i></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" aria-label="Abrir menú" onclick="openMenu(true)"><span class="lines"><span></span><span></span></span><span class="lbl">Menú</span></button>
+    <a href="index.html" class="mono" aria-label="Inicio"><span class="v">V</span><span class="d">D</span></a>
+    <div class="nav-links nav-right">
+      <a href="colecciones.html">Colecciones</a>
+      <a href="carrito.html" class="keep icon-btn bag-link" aria-label="Ver mi bolsa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+  <button class="close" onclick="openMenu(false)" aria-label="Cerrar menú">×</button>
+  <span class="script drawer-title">Valery Dermesropian</span>
+  <nav id="menuTree"></nav>
+  <div class="drawer-sub">
+    <a href="index.html#hecho-a-mano">Hecho a mano</a>
+    <a href="index.html#estampados">Los estampados</a>
+    <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
+  </div>
+</aside>
+
+<main id="top" class="col-page">
+
+<section class="col-hero">
+  <span class="wash" style="width:520px;height:340px;left:-140px;top:-60px;background:var(--pink);opacity:.35"></span>
+  <span class="wash" style="width:460px;height:320px;right:-120px;top:40px;background:var(--turq-soft);opacity:.5"></span>
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Inicio</a> · Colecciones</p>
+    <span class="script">Colecciones</span>
+    <h1>Cada temporada, <em>un viaje</em></h1>
+    <p class="lead">Un lugar de Venezuela o del Caribe, pintado en acuarela y convertido en piezas para la playa. Elige una colección para ver sus estampados y todas sus piezas.</p>
+    <div class="col-index" id="colIndex"></div>
+  </div>
+</section>
+
+<div id="collections"></div>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="col-cta">
+      <span class="wash" style="width:380px;height:260px;right:-80px;top:-100px;background:var(--peach)"></span>
+      <div style="position:relative;z-index:2">
+        <p class="eyebrow">Piezas a medida</p>
+        <h2>¿Quieres un lugar <em>solo tuyo</em>?</h2>
+        <p>Lo pintamos y lo convertimos en una pieza única.</p>
+      </div>
+      <a href="index.html#a-medida" class="btn solid" style="position:relative;z-index:2">Pedir pieza a medida</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="script">Valery Dermesropian</div>
+      <p>Resortwear artesanal, ilustrado a mano y hecho en Venezuela.</p>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <ul><li><a href="colecciones.html">Colecciones</a></li><li><a href="index.html#piezas">Piezas</a></li><li><a href="index.html#abrigos">Chaquetas y sudaderas</a></li><li><a href="index.html#accesorios">Accesorios</a></li><li><a href="index.html#a-medida">A medida</a></li></ul>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <ul><li><a href="index.html#">Envíos</a></li><li><a href="index.html#">Guía de tallas</a></li><li><a href="index.html#">Cuidado de las prendas</a></li><li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+    </div>
+    <div>
+      <h4>Cartas desde el taller</h4>
+      <p style="color:rgba(252,248,238,.65);margin-bottom:1rem;font-size:.95rem">Nuevas ilustraciones y fechas de pop-ups, primero en tu correo.</p>
+      <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='¡Listo!'">
+        <input type="email" placeholder="tu correo" required /><button>Suscribirme</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Valery Dermesropian · Prototipo de diseño</span>
+    <span><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valerydermesropianbrand" target="_blank" rel="noopener">TikTok</a></span>
+  </div>
+  <div class="giant">Valery</div>
+</footer>
+
+<a class="wa" href="https://wa.me/584245365922" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+</a>
+
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+<script src="menu.js"></script>
+<script src="ui.js"></script>
+<script>
+  const SHOW = 6;
+  document.getElementById('colIndex').innerHTML = COLLECTIONS.map(c => `
+    <a href="#${c.key}" class="ci">
+      <div class="im"><img src="${c.tile}" alt=""></div>
+      <span class="season">${c.season}</span>
+      <span class="nm">${c.name}</span>
+    </a>`).join('');
+
+  document.getElementById('collections').innerHTML = COLLECTIONS.map((c, i) => {
+    const items = productsWhere({ col: c.key });
+    const [a, b] = c.name.split(' & ');
+    const title = b ? `${a} <em>&amp; ${b}</em>` : `<em>${a}</em>`;
+    const prints = c.prints.map(k => `<figure class="pc"><img src="${PRINTS[k].img}" alt="Ilustración ${PRINTS[k].name}" loading="lazy"><figcaption class="script">${PRINTS[k].name}</figcaption></figure>`).join('');
+    const washes = ['var(--pink)', 'var(--turq-soft)', 'var(--peach)', 'var(--sun)'];
+    return `
+    <section class="cblock ${i % 2 ? 'alt' : ''}" id="${c.key}">
+      <span class="wash" style="width:520px;height:360px;${i % 2 ? 'left' : 'right'}:-160px;top:40px;background:${washes[i % 4]};opacity:.35"></span>
+      <div class="wrap">
+        <div class="cb-head">
+          <div class="cb-txt">
+            <p class="eyebrow">${c.season}${c.isNew ? ' · nueva' : ''}</p>
+            <h2>${title}</h2>
+            <p class="desc">${c.desc}</p>
+            <div class="cb-prints">${prints}</div>
+            <a href="#${c.key}-piezas" class="link-arrow">Ver las ${items.length} piezas ↓</a>
+          </div>
+          <figure class="cb-cover"><img src="${c.cover}" alt="Colección ${c.name}" loading="lazy"></figure>
+        </div>
+        <div class="cb-bar" id="${c.key}-piezas"><span class="script">Las piezas</span><span>${items.length} productos</span></div>
+        <div class="acc-grid" data-col="${c.key}">${items.slice(0, SHOW).map(([id, p]) => accCard(id, p)).join('')}</div>
+        ${items.length > SHOW ? `<div class="more"><button type="button" class="btn" data-more="${c.key}">Ver las ${items.length} piezas</button></div>` : ''}
+      </div>
+      ${c.lookbook.length ? `<div class="cb-look">${c.lookbook.map(src => `<img src="${src}" alt="Campaña ${c.name}" loading="lazy">`).join('')}</div>` : ''}
+    </section>`;
+  }).join('');
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-more]'); if (!b) return;
+    const k = b.dataset.more;
+    document.querySelector(`.acc-grid[data-col="${k}"]`).innerHTML = productsWhere({ col: k }).map(([id, p]) => accCard(id, p)).join('');
+    b.parentElement.remove();
+  });
+  if (location.hash) { const t = document.querySelector(location.hash); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
+</script>
+</body>
+</html>

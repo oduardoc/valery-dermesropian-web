@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tu bolsa · Valery Dermesropian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="announce">Envíos a todo el mundo <i class="long" style="font-style:normal"><span>✦</span> Piezas a medida <span>✦</span> Hecho a mano en Venezuela</i></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" aria-label="Abrir menú" onclick="openMenu(true)"><span class="lines"><span></span><span></span></span><span class="lbl">Menú</span></button>
+    <a href="index.html" class="mono" aria-label="Inicio"><span class="v">V</span><span class="d">D</span></a>
+    <div class="nav-links nav-right">
+      <a href="colecciones.html">Colecciones</a>
+      <a href="carrito.html" class="keep icon-btn bag-link" aria-label="Ver mi bolsa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+  <button class="close" onclick="openMenu(false)" aria-label="Cerrar menú">×</button>
+  <span class="script drawer-title">Valery Dermesropian</span>
+  <nav id="menuTree"></nav>
+  <div class="drawer-sub">
+    <a href="index.html#hecho-a-mano">Hecho a mano</a>
+    <a href="index.html#estampados">Los estampados</a>
+    <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
+  </div>
+</aside>
+
+<main class="cart-page" style="position:relative;overflow:hidden">
+  <span class="wash" style="width:520px;height:360px;right:-140px;top:120px;background:var(--turq-soft);opacity:.35"></span>
+  <div class="wrap">
+    <div class="cart-head">
+      <div>
+        <p class="eyebrow">Tu bolsa</p>
+        <h1>Tu <em>selección</em></h1>
+      </div>
+      <a href="index.html#piezas" class="back-link">← Seguir comprando</a>
+    </div>
+
+    <div id="cartRoot"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="script">Valery Dermesropian</div>
+      <p>Resortwear artesanal, ilustrado a mano y hecho en Venezuela.</p>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <ul><li><a href="index.html#colecciones">Colecciones</a></li><li><a href="index.html#piezas">Piezas</a></li><li><a href="index.html#accesorios">Accesorios</a></li><li><a href="index.html#a-medida">A medida</a></li></ul>
+    </div>
+    <div>
+      <h4>Cómo comprar</h4>
+      <ul><li>1 · Arma tu bolsa</li><li>2 · Envía el pedido por WhatsApp</li><li>3 · Confirmamos tallas, envío y pago</li></ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul><li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">Instagram</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Valery Dermesropian · Prototipo de diseño</span>
+  </div>
+  <div class="giant">Valery</div>
+</footer>
+
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+<script src="menu.js"></script>
+<script>
+
+  const root = document.getElementById('cartRoot');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // keep what the customer typed between re-renders
+  const customer = { name:'', place:'', notes:'' };
+
+  function render(){
+    const cart = getCart();
+    if (!cart.length){
+      root.innerHTML = `
+        <div class="empty">
+          <span class="script">Tu bolsa está vacía</span>
+          <p>Explora las colecciones y añade tus piezas favoritas.</p>
+          <a href="index.html#piezas" class="btn solid">Ver piezas</a>
+        </div>`;
+      return;
+    }
+    const lines = cart.map(l => {
+      const p = PRODUCTS[l.id];
+      const isMock = !!p.mock;
+      const sizeCtrl = p.sizes
+        ? `<select class="size-sel ${l.size ? '' : 'missing'}" data-key="${esc(l.key)}" aria-label="Talla de ${esc(p.name)}">
+             <option value="" ${l.size ? '' : 'selected'} disabled>Elegir talla</option>
+             ${SIZES.map(s => `<option ${s === l.size ? 'selected' : ''}>${s}</option>`).join('')}
+           </select>`
+        : `<span class="size-fixed">Talla única</span>`;
+      return `
+        <article class="line">
+          <div class="thumb ${isMock ? 'contain' : ''}"><img src="${p.img}" alt="${esc(p.name)}"></div>
+          <div>
+            <h3>${esc(p.name)}</h3>
+            <p class="detail">${esc(p.detail)}</p>
+            <div class="controls">
+              ${sizeCtrl}
+              <div class="qty" role="group" aria-label="Cantidad">
+                <button type="button" data-dec="${esc(l.key)}" aria-label="Restar uno">−</button>
+                <span>${l.qty}</span>
+                <button type="button" data-inc="${esc(l.key)}" aria-label="Sumar uno">+</button>
+              </div>
+              <button type="button" class="remove" data-rm="${esc(l.key)}">Quitar</button>
+            </div>
+          </div>
+          <div class="line-price">${money(p.price * l.qty)}${l.qty > 1 ? `<span class="unit">${money(p.price)} c/u</span>` : ''}</div>
+        </article>`;
+    }).join('');
+
+    const n = cartCount();
+    root.innerHTML = `
+      <div class="cart-grid">
+        <div class="lines">${lines}</div>
+        <aside class="summary">
+          <h2>Resumen</h2>
+          <div class="sum-row"><span>Piezas</span><span>${n}</span></div>
+          <div class="sum-row"><span>Subtotal</span><span>${money(cartTotal())}</span></div>
+          <div class="sum-row"><span>Envío</span><span>Por confirmar</span></div>
+          <div class="sum-row total"><span>Total</span><span id="grandTotal">${money(cartTotal())}</span></div>
+
+          <div class="field"><label for="cName">Tu nombre (opcional)</label><input id="cName" autocomplete="name" value="${esc(customer.name)}"></div>
+          <div class="field"><label for="cPlace">Ciudad / país (opcional)</label><input id="cPlace" value="${esc(customer.place)}"></div>
+          <div class="field"><label for="cNotes">Notas (opcional)</label><textarea id="cNotes" rows="2" placeholder="Fecha que lo necesitas, regalo, etc.">${esc(customer.notes)}</textarea></div>
+
+          <button type="button" class="wa-btn" id="sendWa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+            Enviar pedido por WhatsApp
+          </button>
+          <p class="sum-error" id="sumError">Elige la talla de cada pieza antes de enviar.</p>
+          <p class="sum-note">Se abrirá WhatsApp con tu pedido listo para enviar a la tienda. Allí confirmamos tallas, envío y forma de pago.</p>
+          <div class="sent" id="sentBox"><b>¡Listo!</b>Si WhatsApp no se abrió, <a id="waFallback" href="#" target="_blank" rel="noopener" style="border-bottom:1px solid">toca aquí</a>.</div>
+          <button type="button" class="clear-btn" id="clearCart">Vaciar bolsa</button>
+        </aside>
+      </div>`;
+  }
+
+  // Event delegation
+  root.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    const cart = getCart();
+    const find = k => cart.find(l => l.key === k);
+    if (t.dataset.inc){ const l = find(t.dataset.inc); setQty(l.key, l.qty + 1); }
+    else if (t.dataset.dec){ const l = find(t.dataset.dec); setQty(l.key, l.qty - 1); }
+    else if (t.dataset.rm){ removeLine(t.dataset.rm); }
+    else if (t.id === 'clearCart'){
+      // two-step confirm inline (native confirm() dialogs are blocked in some browsers / in-app views)
+      if (t.dataset.armed === '1'){ clearCart(); return; }
+      t.dataset.armed = '1';
+      t.textContent = '¿Seguro? Toca otra vez para vaciar';
+      t.classList.add('armed');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.dataset.armed = ''; t.textContent = 'Vaciar bolsa'; t.classList.remove('armed'); }, 8000);
+    }
+    else if (t.id === 'sendWa'){ sendOrder(); }
+  });
+  root.addEventListener('change', e => {
+    if (e.target.matches('.size-sel')) setSize(e.target.dataset.key, e.target.value);
+  });
+  root.addEventListener('input', e => {
+    if (e.target.id === 'cName') customer.name = e.target.value.trim();
+    if (e.target.id === 'cPlace') customer.place = e.target.value.trim();
+    if (e.target.id === 'cNotes') customer.notes = e.target.value.trim();
+  });
+
+  function sendOrder(){
+    const missing = getCart().filter(l => PRODUCTS[l.id].sizes && !l.size);
+    const err = document.getElementById('sumError');
+    if (missing.length){
+      err.classList.add('show');
+      const first = root.querySelector('.size-sel.missing');
+      if (first){ first.scrollIntoView({behavior:'smooth', block:'center'}); first.focus(); }
+      return;
+    }
+    err.classList.remove('show');
+    const url = buildWhatsAppUrl(customer);
+    window.open(url, '_blank', 'noopener');
+    document.getElementById('waFallback').href = url;
+    document.getElementById('sentBox').classList.add('show');
+  }
+
+  document.addEventListener('cart:change', render);
+  render();
+</script>
+</body>
+</html>

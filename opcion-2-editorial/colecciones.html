@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Colecciones · Valery Dermesropian</title>
+<meta name="description" content="Las colecciones de Valery Dermesropian: Margarita & Tucacas, Los Roques & Canaima, Caribe & Postcard y Venezuela." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-collections">
+
+<header class="site-head" id="head">
+  <div class="head-left">
+    <button class="icon-btn" aria-label="Abrir menú" onclick="openMenu(true)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18M3 16h18"/></svg>
+      <span class="txt-label">Menú</span>
+    </button>
+    <a class="icon-btn" href="index.html?q=#piezas" aria-label="Buscar en la tienda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <span class="txt-label">Tienda</span>
+    </a>
+  </div>
+  <a href="index.html" class="logo" aria-label="Valery Dermesropian, inicio">Valery Dermesropian</a>
+  <div class="head-right">
+    <a class="icon-btn" href="https://wa.me/584245365922" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/></svg>
+    </a>
+    <a class="icon-btn" href="carrito.html" aria-label="Ver mi bolsa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="bag-count" data-bag-count>0</span>
+    </a>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+  <button class="close" onclick="openMenu(false)">✕ <span>Cerrar</span></button>
+  <nav id="menuTree"></nav>
+  <div class="sub">
+    <a href="index.html#hecho-a-mano">Hecho a mano</a>
+    <a href="index.html#estampados">Los estampados</a>
+    <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
+  </div>
+  <div class="drawer-foot">Envíos a todo el mundo · Pedidos por WhatsApp</div>
+</aside>
+
+<main>
+  <section class="col-intro">
+    <p class="crumbs"><a href="index.html">Inicio</a> / <b>Colecciones</b></p>
+    <h1>Colecciones</h1>
+    <p>Cada temporada nace de un viaje: un lugar de Venezuela o del Caribe pintado en acuarela y convertido en piezas para la playa.</p>
+  </section>
+
+  <nav class="col-nav" id="colNav" aria-label="Colecciones"></nav>
+
+  <div id="collections"></div>
+</main>
+
+<section class="reassure">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Envíos a todo el mundo</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Piezas a medida</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/></svg>Pedidos por WhatsApp</div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div><h4>Ayuda</h4><ul><li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">Contacto por WhatsApp</a></li><li><a href="#">Envíos internacionales</a></li><li><a href="#">Guía de tallas</a></li></ul></div>
+    <div><h4>Tienda</h4><ul><li><a href="index.html?cat=all#piezas">Lo nuevo</a></li><li><a href="index.html?cat=abrigos#piezas">Chaquetas y sudaderas</a></li><li><a href="index.html?cat=acc#piezas">Accesorios</a></li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@valerydermesropianbrand" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span class="logo">Valery Dermesropian</span><small>© 2026 · Prototipo de diseño</small></div>
+</footer>
+
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+<script src="menu.js"></script>
+<script src="ui.js"></script>
+<script>
+  const SHOW = 8;
+  document.getElementById('colNav').innerHTML = COLLECTIONS.map(c => `<a href="#${c.key}" data-k="${c.key}">${c.name}</a>`).join('');
+
+  document.getElementById('collections').innerHTML = COLLECTIONS.map(c => {
+    const items = productsWhere({ col: c.key });
+    const prints = c.prints.map(k => `<figure><img src="${PRINTS[k].img}" alt="Ilustración ${PRINTS[k].name}" loading="lazy"><figcaption>Estampado ${PRINTS[k].name}</figcaption></figure>`).join('');
+    return `
+    <section class="col-block" id="${c.key}">
+      <div class="col-cover">
+        <img src="${c.cover}" alt="Colección ${c.name}" loading="lazy">
+        <div class="txt">
+          <span class="label">${c.season}${c.isNew ? ' · Nueva' : ''}</span>
+          <h2>${c.name}</h2>
+          <a href="#${c.key}-piezas" class="u-link">Ver las ${items.length} piezas</a>
+        </div>
+      </div>
+      <div class="col-about">
+        <div>
+          <span class="label" style="color:var(--mute)">La colección</span>
+          <p class="desc">${c.desc}</p>
+        </div>
+        <div class="col-prints">${prints}</div>
+      </div>
+      <div class="plp-head" id="${c.key}-piezas"><span class="crumbs">Colecciones / <b>${c.name}</b></span><span>${items.length} productos</span></div>
+      <div class="grid" data-col="${c.key}">${items.slice(0, SHOW).map(([id, p]) => prodCard(id, p)).join('')}</div>
+      ${items.length > SHOW ? `<div class="more"><button type="button" class="btn-outline" data-more="${c.key}">Ver las ${items.length} piezas</button></div>` : ''}
+      ${c.lookbook.length ? `<div class="col-look">${c.lookbook.map(src => `<img src="${src}" alt="Campaña ${c.name}" loading="lazy">`).join('')}</div>` : ''}
+    </section>`;
+  }).join('');
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-more]'); if (!b) return;
+    const k = b.dataset.more;
+    document.querySelector(`.grid[data-col="${k}"]`).innerHTML = productsWhere({ col: k }).map(([id, p]) => prodCard(id, p)).join('');
+    b.parentElement.remove();
+  });
+
+  // resalta la colección visible en la barra
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) document.querySelectorAll('#colNav a').forEach(a => a.classList.toggle('on', a.dataset.k === en.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.col-block').forEach(s => io.observe(s));
+
+  // al llegar con #margarita, #roques… (el contenido se dibuja con JS)
+  if (location.hash) { const t = document.querySelector(location.hash); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
+</script>
+</body>
+</html>

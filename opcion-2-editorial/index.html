@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valery Dermesropian · Resortwear hecho en Venezuela</title>
+<meta name="description" content="Resortwear artesanal, ilustrado a mano y hecho en Venezuela. Trajes de baño, tejidos con mostacilla y accesorios. Envíos a todo el mundo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <a href="colecciones.html#margarita">Nueva colección Margarita &amp; Tucacas | Descubrir</a>
+  <button class="x" aria-label="Cerrar aviso" onclick="document.getElementById('topbar').remove()">×</button>
+</div>
+
+<header class="site-head over" id="head">
+  <div class="head-left">
+    <button class="icon-btn" aria-label="Abrir menú" onclick="openMenu(true)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18M3 16h18"/></svg>
+      <span class="txt-label">Menú</span>
+    </button>
+    <button class="icon-btn" aria-label="Buscar" onclick="openSearch(true)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <span class="txt-label">Buscar</span>
+    </button>
+  </div>
+  <a href="index.html" class="logo" aria-label="Valery Dermesropian, inicio">Valery Dermesropian</a>
+  <div class="head-right">
+    <a class="icon-btn txt-link" href="colecciones.html"><span class="txt-label">Colecciones</span></a>
+    <a class="icon-btn" href="https://wa.me/584245365922" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/></svg>
+    </a>
+    <a class="icon-btn" href="carrito.html" aria-label="Ver mi bolsa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="bag-count" data-bag-count>0</span>
+    </a>
+  </div>
+</header>
+
+<!-- Menú lateral -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+  <button class="close" onclick="openMenu(false)">✕ <span>Cerrar</span></button>
+  <nav id="menuTree"></nav>
+  <div class="sub">
+    <a href="#hecho-a-mano" onclick="openMenu(false)">Hecho a mano</a>
+    <a href="#estampados" onclick="openMenu(false)">Los estampados</a>
+    <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
+  </div>
+  <div class="drawer-foot">Envíos a todo el mundo · Pedidos por WhatsApp</div>
+</aside>
+
+<!-- Buscador -->
+<div class="search" id="search" role="dialog" aria-label="Buscar">
+  <form onsubmit="event.preventDefault();openSearch(false);document.getElementById('piezas').scrollIntoView()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+    <input id="q" type="search" placeholder="Buscar piezas, estampados, colecciones…" autocomplete="off" />
+    <button type="button" class="close" onclick="openSearch(false)">Cerrar</button>
+  </form>
+  <div class="hint">Búsquedas frecuentes:
+    <button type="button" data-q="Bikini">Bikini</button>
+    <button type="button" data-q="Pareo">Pareo</button>
+    <button type="button" data-q="Los Roques">Los Roques</button>
+    <button type="button" data-q="Margarita">Margarita</button>
+  </div>
+</div>
+
+<main>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Modelo con traje de baño estampado sentada frente al mar de Los Roques" />
+  <div class="txt">
+    <h1>Venezuela, pintada a mano</h1>
+    <p>Resortwear artesanal · Colección Los Roques &amp; Canaima</p>
+    <a href="#piezas" class="u-link">Comprar ahora</a>
+  </div>
+</section>
+
+<section class="statement">
+  <span class="label">Valery Dermesropian</span>
+  <p>Cada colección empieza como una acuarela de un lugar de Venezuela o del Caribe, y termina en trajes de baño, tejidos con mostacilla y ropa de playa hechos a mano.</p>
+</section>
+
+<section class="split">
+  <a href="#piezas" data-go="bano">
+    <img src="img/split-bano.jpg" alt="Enterizo estampado Los Roques en la playa" loading="lazy" />
+    <div class="txt"><h2>Trajes de baño</h2><span class="u-link">Comprar</span></div>
+  </a>
+  <a href="#piezas" data-go="tejido">
+    <img src="img/split-tejido.jpg" alt="Top tejido a mano con mostacilla" loading="lazy" style="object-position:40% 50%" />
+    <div class="txt"><h2>Tejido a mano</h2><span class="u-link">Comprar</span></div>
+  </a>
+</section>
+
+<!-- Listado de productos -->
+<section class="plp" id="piezas">
+  <div class="plp-head">
+    <span class="crumbs">Tienda / <b id="crumb">Lo nuevo</b></span>
+    <span id="count"></span>
+  </div>
+  <h2 id="plpTitle">Lo nuevo</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="subtabs" id="subtabs"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty-search" id="noResults">No encontramos piezas para esa búsqueda. <button class="u-link" style="background:none;border:0;cursor:pointer" onclick="setFilter('all')">Ver todo</button></p>
+  <div class="more"><button type="button" class="btn-outline" id="moreBtn">Ver más productos</button></div>
+</section>
+<button class="filter-fab" id="fab" onclick="document.getElementById('tabs').scrollIntoView({behavior:'smooth',block:'center'})">Filtrar</button>
+
+<section class="mosaic" id="hecho-a-mano">
+  <img src="img/m1.jpg" alt="Detalle de flecos de mostacilla" loading="lazy" />
+  <img src="img/m3.jpg" alt="Tejido de mostacilla con la palabra Los Roques" loading="lazy" />
+  <img src="img/m4.jpg" alt="Bikini con detalles tejidos" loading="lazy" />
+  <img src="img/m5.jpg" alt="Collares y top tejido" loading="lazy" />
+  <img src="img/m6.jpg" alt="Bikini estampado Caribe con bolso" loading="lazy" />
+  <img src="img/m2.jpg" alt="Collar tejido sobre traje de baño" loading="lazy" />
+  <div class="over">
+    <h2>Hecho a mano en Venezuela</h2>
+    <p>Mostacilla, flecos y bordados tejidos pieza a pieza por manos artesanas.</p>
+    <a href="#piezas" class="u-link" data-go="tejido">Descubrir</a>
+  </div>
+</section>
+
+<section class="cats">
+  <h2>Colecciones</h2>
+  <div class="cat-row" id="colRow"></div>
+  <p style="text-align:center;margin-top:26px"><a class="u-link" href="colecciones.html">Ver todas las colecciones</a></p>
+</section>
+
+<section class="banner" id="estampados">
+  <img src="img/print-venezuela.jpg" alt="Ilustración en acuarela de Venezuela" loading="lazy" />
+  <div class="txt">
+    <span class="label">Los estampados</span>
+    <h2>Todo empieza en una acuarela</h2>
+    <p>Mérida, el Ávila, Choroní, Tucacas, Los Roques. Cada estampado es una ilustración original pintada a mano.</p>
+    <a href="colecciones.html#venezuela" class="u-link">Ver la colección Venezuela</a>
+  </div>
+</section>
+
+<section class="custom" id="a-medida">
+  <div class="im"><img src="img/print-margarita.jpg" alt="Ilustración de Margarita" loading="lazy" /></div>
+  <div class="txt">
+    <span class="label" style="color:var(--mute)">Piezas a medida</span>
+    <h2>Una ilustración solo tuya</h2>
+    <p>Un lugar que te importa, una fecha especial o un regalo. Lo pintamos y lo convertimos en una pieza única, en tu talla y con tus colores.</p>
+    <ol class="steps">
+      <li><b>01</b> Nos cuentas tu idea por WhatsApp</li>
+      <li><b>02</b> Te enviamos una propuesta y un tiempo estimado</li>
+      <li><b>03</b> Ilustramos, confeccionamos y enviamos</li>
+    </ol>
+    <div><a class="btn-black" href="https://wa.me/584245365922?text=Hola%2C%20quiero%20una%20pieza%20a%20medida." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+      Escribir por WhatsApp</a></div>
+  </div>
+</section>
+
+</main>
+
+<section class="reassure">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Envíos a todo el mundo</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Piezas a medida</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/></svg>Pedidos por WhatsApp</div>
+</section>
+
+<section class="news">
+  <h3>Boletín</h3>
+  <p>Suscríbete para enterarte primero de nuevas colecciones y fechas de pop-ups.</p>
+  <form onsubmit="event.preventDefault();this.querySelector('button').firstChild.textContent='Listo '">
+    <input type="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico" />
+    <button>Suscribirme <span aria-hidden="true">+</span></button>
+  </form>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">Contacto por WhatsApp</a></li>
+        <li><a href="#">Envíos internacionales</a></li>
+        <li><a href="#">Guía de tallas</a></li>
+        <li><a href="#">Cuidado de las prendas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>La marca</h4>
+      <ul>
+        <li><a href="colecciones.html">Colecciones</a></li>
+        <li><a href="#hecho-a-mano">Hecho a mano</a></li>
+        <li><a href="#estampados">Los estampados</a></li>
+        <li><a href="#a-medida">Piezas a medida</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Síguenos</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@valerydermesropianbrand" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span class="logo">Valery Dermesropian</span>
+    <small>© 2026 · Prototipo de diseño</small>
+  </div>
+</footer>
+
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+<script src="menu.js"></script>
+<script src="ui.js"></script>
+<script>
+  /* Header transparente sobre la portada */
+  const head = document.getElementById('head');
+  const hero = document.querySelector('.hero');
+  function onScroll(){
+    const limit = hero.offsetTop + hero.offsetHeight - head.offsetHeight - 10;
+    head.classList.toggle('over', scrollY < limit);
+    const g = document.getElementById('piezas').getBoundingClientRect();
+    document.getElementById('fab').classList.toggle('on', g.top < innerHeight * .4 && g.bottom > innerHeight * .8);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Buscador */
+  function openSearch(o){
+    document.getElementById('search').classList.toggle('on', o);
+    document.getElementById('scrim').classList.toggle('on', o);
+    if (o) setTimeout(() => document.getElementById('q').focus(), 200);
+  }
+  document.getElementById('scrim').addEventListener('click', () => openSearch(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') openSearch(false); });
+
+  /* Listado: pestañas, sub-pestañas, búsqueda y "ver más" */
+  const PAGE = 12;
+  const state = { cat:'all', sub:'', q:'', shown:PAGE };
+  const tabs = document.getElementById('tabs'), subtabs = document.getElementById('subtabs');
+  tabs.innerHTML = `<button data-f="all">Todo</button>` + CATEGORIES.map(c => `<button data-f="${c.key}">${c.name}</button>`).join('');
+
+  function render(){
+    const list = productsWhere(state);
+    const title = state.q ? `Búsqueda: “${state.q}”`
+                : state.sub ? subName(state.cat, state.sub)
+                : state.cat === 'all' ? 'Lo nuevo' : catName(state.cat);
+    document.getElementById('plpTitle').textContent = title;
+    document.getElementById('crumb').textContent = state.sub ? `${catName(state.cat)} / ${title}` : title;
+    document.getElementById('count').textContent = `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', !state.q && b.dataset.f === state.cat));
+    const c = CATEGORIES.find(c => c.key === state.cat);
+    subtabs.innerHTML = c && c.subs ? [`<button data-s="" class="${state.sub ? '' : 'on'}">Todo</button>`, ...c.subs.map(s => `<button data-s="${s.key}" class="${state.sub === s.key ? 'on' : ''}">${s.name}</button>`)].join('') : '';
+    subtabs.classList.toggle('on', !!(c && c.subs));
+    document.getElementById('grid').innerHTML = list.slice(0, state.shown).map(([id, p]) => prodCard(id, p)).join('');
+    document.getElementById('noResults').classList.toggle('on', list.length === 0);
+    const left = list.length - state.shown;
+    const more = document.getElementById('moreBtn');
+    more.parentElement.style.display = left > 0 ? '' : 'none';
+    more.textContent = `Ver más productos (${left})`;
+  }
+  function setFilter(cat, sub = ''){ Object.assign(state, { cat, sub, q:'', shown:PAGE }); document.getElementById('q').value = ''; render(); }
+  window.onMenuFilter = (cat, sub) => { setFilter(cat, sub); document.getElementById('piezas').scrollIntoView({behavior:'smooth'}); };
+
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
+  subtabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(state.cat, b.dataset.s); });
+  document.getElementById('moreBtn').addEventListener('click', () => { state.shown += PAGE; render(); });
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.go)));
+  document.getElementById('q').addEventListener('input', e => { Object.assign(state, { cat:'all', sub:'', q:e.target.value.trim(), shown:PAGE }); render(); });
+  document.querySelectorAll('.search .hint button').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('q').value = b.dataset.q; Object.assign(state, { cat:'all', sub:'', q:b.dataset.q, shown:PAGE }); render();
+    openSearch(false); document.getElementById('piezas').scrollIntoView({behavior:'smooth'});
+  }));
+
+  /* Fila de colecciones */
+  document.getElementById('colRow').innerHTML = COLLECTIONS.map(c =>
+    `<a href="colecciones.html#${c.key}"><div class="im"><img src="${c.tile}" alt="" loading="lazy"></div><span>${c.name}</span><small>${c.season}</small></a>`).join('');
+
+  /* Filtro desde la URL (?cat=acc&sub=pareo) */
+  const f = filterFromUrl();
+  Object.assign(state, f); if (f.q) document.getElementById('q').value = f.q;
+  render();
+  if (location.search && location.hash === '#piezas') {
+    history.scrollRestoration = 'manual';
+    const go = () => document.getElementById('piezas').scrollIntoView({ behavior: 'instant' });
+    go(); addEventListener('load', go);
+  }
+</script>
+</body>
+</html>

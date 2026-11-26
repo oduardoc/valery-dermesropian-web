@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valery Dermesropian · Resortwear ilustrado a mano</title>
+<meta name="description" content="Resortwear artesanal, ilustrado a mano y hecho en Venezuela. Piezas a medida y envíos a todo el mundo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="announce">Envíos a todo el mundo <i class="long" style="font-style:normal"><span>✦</span> Piezas a medida <span>✦</span> Hecho a mano en Venezuela</i></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" aria-label="Abrir menú" onclick="openMenu(true)"><span class="lines"><span></span><span></span></span><span class="lbl">Menú</span></button>
+    <a href="index.html" class="mono" aria-label="Inicio"><span class="v">V</span><span class="d">D</span></a>
+    <div class="nav-links nav-right">
+      <a href="colecciones.html">Colecciones</a>
+      <a href="carrito.html" class="keep icon-btn bag-link" aria-label="Ver mi bolsa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+  <button class="close" onclick="openMenu(false)" aria-label="Cerrar menú">×</button>
+  <span class="script drawer-title">Valery Dermesropian</span>
+  <nav id="menuTree"></nav>
+  <div class="drawer-sub">
+    <a href="index.html#hecho-a-mano">Hecho a mano</a>
+    <a href="index.html#estampados">Los estampados</a>
+    <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
+  </div>
+</aside>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-text">
+    <span class="script">Resortwear ilustrado</span>
+    <h1>Venezuela, <em>pintada</em> para llevar puesta</h1>
+    <p class="lead">Piezas artesanales que nacen de una acuarela. Cada estampado se dibuja a mano y cada prenda se confecciona en Venezuela, para viajar contigo a cualquier playa del mundo.</p>
+    <div class="hero-cta">
+      <a href="#colecciones" class="btn solid">Ver colecciones</a>
+      <a href="#a-medida" class="btn">Pedir pieza a medida</a>
+    </div>
+  </div>
+  <div class="hero-band">
+    <div class="art" role="img" aria-label="Ilustración en acuarela de Venezuela: Mérida, Choroní, el Ávila, Tucacas, Los Roques y el Salto Ángel"></div>
+    <span class="hero-caption">Estampado <b>Venezuela</b></span>
+    <figure class="hero-photo">
+      <img src="img/p1a.jpg" alt="Modelo con bikini estampado Los Roques en el mar" />
+      <figcaption>Los Roques</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Margarita</span><span>Tucacas</span><span>Los Roques</span><span>Canaima</span><span>El Ávila</span><span>Mérida</span><span>Choroní</span><span>Caribe</span>
+    <span>Margarita</span><span>Tucacas</span><span>Los Roques</span><span>Canaima</span><span>El Ávila</span><span>Mérida</span><span>Choroní</span><span>Caribe</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="sec" id="colecciones">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Colecciones</p>
+        <h2>Cada temporada, <em>un viaje</em></h2>
+      </div>
+      <div>
+        <p>Cada colección parte de un lugar de Venezuela o del Caribe: se pinta en acuarela y se convierte en trajes de baño, tejidos y ropa de playa.</p>
+        <a href="colecciones.html" class="link-arrow" style="margin-top:1rem">Ver todas las colecciones →</a>
+      </div>
+    </div>
+    <div class="cols">
+      <a href="colecciones.html#margarita" class="col-card rv">
+        <span class="tag">nueva</span>
+        <img src="img/col-margarita.jpg" alt="Colección Margarita y Tucacas en las salinas" style="object-position:50% 50%" />
+        <div class="txt"><p class="season">Fall 2025</p><h3>Margarita &amp; Tucacas</h3><span class="link-arrow">Ver colección →</span></div>
+      </a>
+      <a href="colecciones.html#roques" class="col-card rv">
+        <img src="img/col-roques.jpg" alt="Colección Los Roques y Canaima en la playa" />
+        <div class="txt"><p class="season">Spring 2025</p><h3>Los Roques &amp; Canaima</h3><span class="link-arrow">Ver colección →</span></div>
+      </a>
+      <a href="colecciones.html#caribe" class="col-card rv">
+        <img src="img/col-caribe.jpg" alt="Colección Caribe y Postcard frente a una puerta azul" />
+        <div class="txt"><p class="season">Fall 2024</p><h3>Caribe &amp; Postcard</h3><span class="link-arrow">Ver colección →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec" id="piezas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Piezas destacadas</p>
+        <h2>Se <em>pintan</em><br/>antes de coserse</h2>
+      </div>
+      <p>Trajes de baño, tejidos con mostacilla y ropa de playa en ediciones cortas. Cuando una ilustración se agota, no se repite.</p>
+    </div>
+    <div class="filters" id="chipsPiezas"></div>
+    <div class="grid" id="gridPiezas"></div>
+    <div class="more" id="morePiezas"><button type="button" class="btn">Ver más</button></div>
+  </div>
+</section>
+
+<!-- PRINTS -->
+<section class="sec prints" id="estampados">
+  <span class="wash" style="width:520px;height:380px;left:-160px;top:-80px;background:var(--pink);opacity:.3"></span>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Los estampados</p>
+        <h2>Primero fue <em>una acuarela</em></h2>
+      </div>
+      <div class="arrows">
+        <button aria-label="Anterior" onclick="slidePrints(-1)">←</button>
+        <button aria-label="Siguiente" onclick="slidePrints(1)">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="prints-track" id="printsTrack">
+    <figure class="print"><div class="frame"><img src="img/print-margarita.jpg" alt="Ilustración Margarita" loading="lazy"/></div><figcaption class="cap"><span class="script">Margarita</span><span>Fall 2025</span></figcaption></figure>
+    <figure class="print"><div class="frame"><img src="img/print-tucacas.jpg" alt="Ilustración Tucacas" loading="lazy"/></div><figcaption class="cap"><span class="script">Tucacas</span><span>Fall 2025</span></figcaption></figure>
+    <figure class="print"><div class="frame"><img src="img/print-los-roques.jpg" alt="Ilustración Los Roques" loading="lazy"/></div><figcaption class="cap"><span class="script">Los Roques</span><span>Spring 2025</span></figcaption></figure>
+    <figure class="print"><div class="frame"><img src="img/print-canaima.jpg" alt="Ilustración Canaima" loading="lazy"/></div><figcaption class="cap"><span class="script">Canaima</span><span>Spring 2025</span></figcaption></figure>
+    <figure class="print"><div class="frame"><img src="img/print-caribe.jpg" alt="Ilustración Caribe" loading="lazy"/></div><figcaption class="cap"><span class="script">Caribe</span><span>Fall 2024</span></figcaption></figure>
+    <figure class="print"><div class="frame"><img src="img/print-postales.jpg" alt="Ilustración Postales" loading="lazy"/></div><figcaption class="cap"><span class="script">Postales</span><span>Fall 2024</span></figcaption></figure>
+    <figure class="print"><div class="frame"><img src="img/print-venezuela.jpg" alt="Ilustración Venezuela" loading="lazy"/></div><figcaption class="cap"><span class="script">Venezuela</span><span>Clásico</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- CHAQUETAS Y SUDADERAS -->
+<section class="sec" id="abrigos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Chaquetas y sudaderas</p>
+        <h2>Para la brisa <em>de la tarde</em></h2>
+      </div>
+      <p>Chaquetas cortaviento y sudaderas con cada uno de los estampados ilustrados.</p>
+    </div>
+    <div class="filters" id="chipsAbrigos"></div>
+    <div class="acc-grid" id="gridAbrigos"></div>
+    <div class="more" id="moreAbrigos"><button type="button" class="btn">Ver más</button></div>
+  </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section class="sec" id="accesorios" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Accesorios</p>
+        <h2>El estampado, <em>de viaje</em></h2>
+      </div>
+      <p>Pareos, toallas de microfibra y bolsos de viaje con los mismos estampados pintados a mano.</p>
+    </div>
+    <div class="filters" id="chipsAcc"></div>
+    <div class="acc-grid" id="gridAcc"></div>
+    <div class="more" id="moreAcc"><button type="button" class="btn">Ver más</button></div>
+  </div>
+</section>
+
+<!-- HANDMADE -->
+<section class="sec handmade" id="hecho-a-mano" style="background:var(--paper-2)">
+  <span class="wash" style="width:460px;height:340px;right:-120px;bottom:-100px;background:var(--turq-soft);opacity:.5"></span>
+  <div class="wrap hm-grid">
+    <div class="hm-art rv">
+      <img src="img/hecho-a-mano.jpg" alt="Detalle de un tejido con mostacilla que dice Los Roques" loading="lazy"/>
+      <span class="ph-note">Tejido a mano · Los Roques</span>
+    </div>
+    <div class="rv">
+      <p class="eyebrow">El proceso</p>
+      <h2>Del cuaderno de <em>acuarelas</em> a tu maleta</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><h3>Se ilustra</h3><p>Cada colección empieza en papel: paisajes, fauna y rincones de Venezuela pintados a mano en acuarela y tinta.</p></div></div>
+        <div class="step"><span class="num">2</span><div><h3>Se estampa o se teje</h3><p>La ilustración pasa a la tela, o se traduce en mostacilla y flecos que manos artesanas tejen pieza a pieza.</p></div></div>
+        <div class="step"><span class="num">3</span><div><h3>Se confecciona</h3><p>Cortamos y cosemos en pequeños lotes. Por eso cada prenda es un poco distinta a la anterior.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <span class="wash" style="width:620px;height:300px;left:50%;top:50%;transform:translate(-70%,-50%);background:var(--peach);opacity:.45"></span>
+  <span class="wash" style="width:420px;height:240px;left:50%;top:50%;transform:translate(10%,-30%);background:var(--turq-soft);opacity:.55"></span>
+  <div class="wrap rv">
+    <blockquote>“Cada pieza lleva <em>un pedazo</em> de Venezuela a otra orilla.”</blockquote>
+    <div class="sig">Valery</div>
+  </div>
+</section>
+
+<!-- CUSTOM -->
+<section class="sec" id="a-medida" style="padding-top:20px">
+  <div class="wrap">
+    <div class="custom-box rv">
+      <span class="wash" style="width:400px;height:300px;right:-100px;top:-120px;background:var(--pink)"></span>
+      <span class="wash" style="width:360px;height:260px;left:-120px;bottom:-140px;background:var(--turq)"></span>
+      <div style="position:relative;z-index:2">
+        <p class="eyebrow" style="color:rgba(252,248,238,.6)">Piezas a medida</p>
+        <h2 style="margin:.4em 0 .6em">Una ilustración <em>solo tuya</em></h2>
+        <p>¿Un lugar que te importa, una fecha especial o un regalo? Cuéntanos tu idea y la convertimos en una prenda única: ilustración original, tu talla y tus colores.</p>
+        <p style="margin-top:1.2rem">Te respondemos por WhatsApp o correo con una propuesta y un tiempo estimado.</p>
+      </div>
+      <form class="req" onsubmit="return sendReq(event)">
+        <div class="two">
+          <div class="field"><label for="n">Nombre</label><input id="n" required /></div>
+          <div class="field"><label for="c">País / ciudad</label><input id="c" /></div>
+        </div>
+        <div class="field"><label for="m">Email o WhatsApp</label><input id="m" required /></div>
+        <div class="field">
+          <label for="t">Tipo de pieza</label>
+          <select id="t"><option>Traje de baño</option><option>Tejido con mostacilla</option><option>Vestido o conjunto</option><option>Pareo o pañoleta</option><option>Chaqueta o sudadera</option><option>Otra idea</option></select>
+        </div>
+        <div class="field"><label for="i">Tu idea</label><textarea id="i" rows="3" placeholder="El lugar, los colores, la ocasión…"></textarea></div>
+        <div><button class="btn" type="submit">Enviar solicitud</button></div>
+        <p class="form-ok" id="ok">¡Gracias! Te escribimos pronto.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE -->
+<section class="sec" id="donde" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">Dónde encontrarnos</p>
+        <h2>Ven a <em>tocar</em> las telas</h2>
+      </div>
+      <p>Tiendas aliadas y pop-ups. Escríbenos para coordinar una prueba o una entrega.</p>
+    </div>
+    <div class="where-grid">
+      <div class="where-card rv">
+        <span class="wash" style="width:240px;height:180px;right:-60px;top:-60px;background:var(--turq-soft)"></span>
+        <div><p class="eyebrow">Venezuela</p><h3>Showroom</h3></div>
+        <div><p>[Dirección de la tienda o showroom]<br/>[Horario]</p><a href="#">Ver en el mapa</a></div>
+      </div>
+      <div class="where-card rv">
+        <span class="wash" style="width:240px;height:180px;right:-60px;top:-60px;background:var(--pink)"></span>
+        <div><p class="eyebrow">Estados Unidos</p><h3>Pop-up Miami</h3></div>
+        <div><p>[Fechas del próximo pop-up]<br/>[Lugar]</p><a href="#">Avísame</a></div>
+      </div>
+      <div class="where-card rv">
+        <span class="wash" style="width:240px;height:180px;right:-60px;top:-60px;background:var(--sun)"></span>
+        <div><p class="eyebrow">Todo el mundo</p><h3>Envíos internacionales</h3></div>
+        <div><p>Enviamos a cualquier país. Tiempos y costos según destino.</p><a href="https://wa.me/584245365922" target="_blank" rel="noopener">Consultar envío</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press" id="prensa">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow">Como se ha visto en</p>
+    <div class="press-row">
+      <div class="press-logo">[logo medio]</div><div class="press-logo">[logo medio]</div><div class="press-logo">[logo medio]</div><div class="press-logo">[logo medio]</div><div class="press-logo">[logo medio]</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="sec" style="padding-bottom:100px">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow">Síguenos</p>
+    <h2 style="margin-top:.3em"><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">@valerydermesropian</a></h2>
+    <div class="insta-grid">
+      <a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener"><img src="img/ig1.jpg" alt="" loading="lazy"/></a>
+      <a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener"><img src="img/ig2.jpg" alt="" loading="lazy"/></a>
+      <a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener"><img src="img/ig3.jpg" alt="" loading="lazy"/></a>
+      <a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener"><img src="img/ig4.jpg" alt="" loading="lazy"/></a>
+      <a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener"><img src="img/ig5.jpg" alt="" loading="lazy"/></a>
+      <a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener"><img src="img/ig6.jpg" alt="" loading="lazy"/></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="script">Valery Dermesropian</div>
+      <p>Resortwear artesanal, ilustrado a mano y hecho en Venezuela.</p>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <ul><li><a href="colecciones.html">Colecciones</a></li><li><a href="#piezas">Piezas</a></li><li><a href="#abrigos">Chaquetas y sudaderas</a></li><li><a href="#accesorios">Accesorios</a></li><li><a href="#a-medida">A medida</a></li></ul>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <ul><li><a href="#">Envíos</a></li><li><a href="#">Guía de tallas</a></li><li><a href="#">Cuidado de las prendas</a></li><li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+    </div>
+    <div>
+      <h4>Cartas desde el taller</h4>
+      <p style="color:rgba(252,248,238,.65);margin-bottom:1rem;font-size:.95rem">Nuevas ilustraciones y fechas de pop-ups, primero en tu correo.</p>
+      <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='¡Listo!'">
+        <input type="email" placeholder="tu correo" required /><button>Suscribirme</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Valery Dermesropian · Prototipo de diseño</span>
+    <span><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valerydermesropianbrand" target="_blank" rel="noopener">TikTok</a></span>
+  </div>
+  <div class="giant">Valery</div>
+</footer>
+
+<a class="wa" href="https://wa.me/584245365922" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+</a>
+
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+<script src="menu.js"></script>
+<script src="ui.js"></script>
+<script>
+  /* Estantes de producto */
+  const $ = id => document.getElementById(id);
+  const piezas = makeShelf({ grid: $('gridPiezas'), chips: $('chipsPiezas'), more: $('morePiezas'), card: photoCard, pageSize: 9,
+    options: [{ label: 'Todo', f: { cats: ['bano', 'tejido', 'ropa'] } },
+              ...['bano', 'tejido', 'ropa'].map(k => ({ label: catName(k), f: { cat: k } }))] });
+  const sub = k => CATEGORIES.find(c => c.key === k).subs;
+  const abrigos = makeShelf({ grid: $('gridAbrigos'), chips: $('chipsAbrigos'), more: $('moreAbrigos'), card: accCard, pageSize: 6,
+    options: [{ label: 'Todo', f: { cat: 'abrigos' } }, ...sub('abrigos').map(s => ({ label: s.name, f: { cat: 'abrigos', sub: s.key } }))] });
+  const acc = makeShelf({ grid: $('gridAcc'), chips: $('chipsAcc'), more: $('moreAcc'), card: accCard, pageSize: 6,
+    options: [{ label: 'Todo', f: { cat: 'acc' } }, ...sub('acc').map(s => ({ label: s.name, f: { cat: 'acc', sub: s.key } }))] });
+
+  /* Menú y enlaces ?cat=…&sub=… llevan a la sección correcta */
+  function goTo(cat, subKey, instant){
+    let target = 'piezas';
+    if (cat === 'abrigos' || cat === 'acc'){
+      (cat === 'abrigos' ? abrigos : acc).select(o => (o.f.sub || '') === (subKey || ''));
+      target = cat === 'abrigos' ? 'abrigos' : 'accesorios';
+    } else {
+      piezas.select(o => cat === 'all' ? !!o.f.cats : o.f.cat === cat);
+    }
+    document.getElementById(target).scrollIntoView({ behavior: instant ? 'instant' : 'smooth' });
+  }
+  window.onMenuFilter = (c, s) => goTo(c, s);
+  const f = filterFromUrl();
+  if (location.search && f.cat) {
+    history.scrollRestoration = 'manual';
+    const go = () => goTo(f.cat, f.sub, true);
+    go(); addEventListener('load', go);
+  }
+
+  function sendReq(e){e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').disabled=true;return false}
+
+  // prints gallery: arrows + drag to scroll
+  const track=document.getElementById('printsTrack');
+  function slidePrints(d){track.scrollBy({left:d*(track.querySelector('.print').offsetWidth+26),behavior:'smooth'})}
+  let down=false,sx=0,sl=0;
+  track.addEventListener('mousedown',e=>{down=true;sx=e.pageX;sl=track.scrollLeft;track.style.cursor='grabbing';track.style.scrollSnapType='none'});
+  window.addEventListener('mouseup',()=>{if(!down)return;down=false;track.style.cursor='';track.style.scrollSnapType=''});
+  track.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();track.scrollLeft=sl-(e.pageX-sx)});
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
