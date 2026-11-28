@@ -2,12 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bolsa · Valery Dermesropian</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261128" />
+<script src="aviso.js?v=20261128"></script>
 </head>
 <body>
 
@@ -46,10 +48,12 @@
     <span class="logo">Valery Dermesropian</span>
     <small>© 2026 · Prototipo de diseño</small>
   </div>
+  <div class="credit"><span>Diseño y desarrollo:</span><img src="img/anca-logo.png" alt="Corporación ANCA" width="54" height="17" /><span>Corporación ANCA · RIF J-50111518-4</span></div>
 </footer>
 
-<script src="catalog.js"></script>
-<script src="cart.js"></script>
+<script src="catalog.js?v=20261128"></script>
+<script src="cart.js?v=20261128"></script>
+<script src="inventory.js?v=20261128"></script>
 <script>
   const root = document.getElementById('root');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,6 +61,9 @@
   const WA_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>`;
 
   function render(){
+    // si alguien pidió más de lo que hay, ajusta la cantidad (una línea a la vez)
+    const over = getCart().find(l => { const m = lineMax(l); return m > 0 && l.qty > m; });
+    if (over) { setQty(over.key, lineMax(over)); return; }
     const cart = getCart();
     const n = cartCount();
     document.getElementById('bagN').textContent = n ? `(${n})` : '';
@@ -67,18 +74,21 @@
     const lines = cart.map(l => {
       const p = PRODUCTS[l.id];
       const mock = !!p.mock;
+      const max = lineMax(l), q = lineQty(l);
+      const note = max === 0 ? `<p class="stock-note out">${p.sizes && l.size ? `Talla ${l.size} agotada` : 'Agotada'} · no se incluirá en el pedido</p>`
+                 : (max <= 2 ? `<p class="stock-note low">${max === 1 ? '¡Última unidad!' : `¡Últimas ${max} unidades!`}</p>` : '');
       const size = p.sizes
         ? `<select class="sel ${l.size ? '' : 'missing'}" data-key="${esc(l.key)}" aria-label="Talla de ${esc(p.name)}">
              <option value="" ${l.size ? '' : 'selected'} disabled>Talla</option>
-             ${SIZES.map(s => `<option ${s === l.size ? 'selected' : ''}>${s}</option>`).join('')}
+             ${SIZES.map(s => { const out = hasStockInfo() && stockOf(l.id, s) === 0; return `<option value="${s}" ${s === l.size ? 'selected' : ''} ${out && s !== l.size ? 'disabled' : ''}>${s}${out ? ' · agotada' : ''}</option>`; }).join('')}
            </select>`
         : `<span class="fixed-size">Talla única</span>`;
       return `
-      <article class="line">
-        <a class="th ${mock ? 'mock' : ''}" href="index.html#piezas"><img src="${p.img}" alt="${esc(p.name)}"></a>
+      <article class="line ${max === 0 ? 'unavail' : ''}">
+        <a class="th ${mock ? 'mock' : ''}" href="producto.html?id=${encodeURIComponent(l.id)}"><img src="${p.img}" alt="${esc(p.name)}"></a>
         <div>
-          <div class="nm">${esc(p.name)}</div>
-          <div class="dt">${esc(p.detail)}</div>
+          <a class="nm" href="producto.html?id=${encodeURIComponent(l.id)}">${esc(p.name)}</a>
+          <div class="dt">${esc(p.detail)}${p.ref ? ` · ${refLabel(p)}` : ''}</div>
           <div class="ctrl">
             ${size}
             <div class="qty" role="group" aria-label="Cantidad">
@@ -88,8 +98,9 @@
             </div>
             <button type="button" class="rm" data-rm="${esc(l.key)}">Eliminar</button>
           </div>
+          ${note}
         </div>
-        <div class="pr">${money(p.price * l.qty)}${l.qty > 1 ? `<small>${money(p.price)} c/u</small>` : ''}</div>
+        <div class="pr">${money(p.price * (max === 0 ? l.qty : q))}${q > 1 ? `<small>${money(p.price)} c/u</small>` : ''}</div>
       </article>`;
     }).join('');
 
@@ -137,8 +148,10 @@
   });
 
   function sendOrder(){
-    const missing = getCart().some(l => PRODUCTS[l.id].sizes && !l.size);
+    const missing = getCart().some(l => PRODUCTS[l.id].sizes && !l.size && lineMax(l) > 0);
     const err = document.getElementById('err');
+    if (!getCart().some(l => lineQty(l) > 0)) { err.textContent = 'Las piezas de tu bolsa están agotadas.'; err.classList.add('on'); return; }
+    err.textContent = 'Elige la talla de cada pieza para continuar.';
     if (missing){
       err.classList.add('on');
       const first = root.querySelector('.sel.missing');
@@ -153,7 +166,7 @@
   }
 
   document.addEventListener('cart:change', render);
-  render();
+  inventoryReady.then(render);
 </script>
 </body>
 </html>

@@ -323,3 +323,121 @@ button{font-family:inherit;color:inherit}
   .cat-row{grid-template-columns:repeat(4,minmax(150px,1fr))}
   .head-right .txt-link{display:none}
 }
+
+/* ================= Rawayana · El sueño (Opción 2) ================= */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;background:var(--black);color:var(--white);min-height:min(92vh,880px)}
+.feature .im{position:relative;overflow:hidden}
+.feature .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 40%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.feature:hover .im img{transform:scale(1.03)}
+.feature .txt{display:flex;flex-direction:column;justify-content:center;padding:80px clamp(32px,6vw,110px)}
+.feature .label{color:rgba(255,255,255,.6)}
+.feature h2{font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-.03em;line-height:1;margin:14px 0 26px}
+.feature blockquote{font-size:clamp(18px,1.7vw,23px);line-height:1.45;letter-spacing:-.01em;max-width:520px;margin-bottom:22px}
+.feature blockquote b{font-weight:600;letter-spacing:.06em}
+.feature p{font-size:14px;color:rgba(255,255,255,.68);max-width:460px;margin-bottom:30px}
+.feature .u-link{align-self:flex-start}
+@media (max-width:760px){
+  .feature{grid-template-columns:1fr}
+  .feature .im{min-height:92vw}
+  .feature .txt{padding:48px 20px 56px}
+}
+
+/* ================= Tarjeta enlazada ================= */
+.prod .cover{position:absolute;inset:0;z-index:2}
+.prod .tag{z-index:3;pointer-events:none}
+.prod .add{z-index:4}
+.prod a.info{display:block}
+.prod a.info:hover .name{text-decoration:underline;text-underline-offset:2px}
+
+/* ================= Página de prenda (PDP) ================= */
+.pdp{padding:0 0 40px}
+.pdp-crumbs{font-size:12px;color:var(--mute);padding:18px 32px}
+.pdp-crumbs a:hover{color:var(--black)}
+.pdp-crumbs b{color:var(--black);font-weight:500}
+.pdp-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);align-items:start}
+.pdp-gallery{position:relative}
+.g-track{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.g-item{margin:0;background:var(--grey);aspect-ratio:3/4;overflow:hidden}
+.g-item:first-child:nth-last-child(odd),.g-item:only-child{grid-column:1/-1;aspect-ratio:4/5}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block}
+.g-item.mock img{object-fit:contain;padding:9%}
+.g-dots{display:none}
+.pdp-info{position:sticky;top:calc(var(--head) + 10px);padding:34px clamp(24px,4vw,64px) 40px}
+.pdp-info .label{color:var(--mute)}
+.pdp-info h1{font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:8px 0 10px}
+.pdp-price{font-size:17px;font-weight:600}
+.pdp-col{font-size:13px;color:var(--mute);margin-top:4px}
+.pdp-col a{text-decoration:underline;text-underline-offset:2px}
+.pdp-block{margin-top:26px}
+.pdp-row{display:flex;justify-content:space-between;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.pdp-row .muted{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:52px;height:44px;padding:0 14px;border:1px solid var(--line);background:var(--white);cursor:pointer;font-size:13px;transition:border-color .2s,background .2s}
+.sizes button:hover{border-color:var(--black)}
+.sizes button.on{background:var(--black);color:var(--white);border-color:var(--black)}
+.sizes button:disabled{cursor:default}
+.sizes.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.pdp-buy{display:flex;gap:10px}
+.pdp-buy .qty button{height:52px}
+.pdp-buy .btn-black{flex:1;padding:0 20px;height:54px}
+.pdp-err{display:none;color:#B3261E;font-size:12px;margin-top:10px}
+.pdp-err.on{display:block}
+.pdp-wa{display:block;text-align:center;margin-top:10px}
+.pdp-info details{border-top:1px solid var(--line);padding:16px 0}
+.pdp-info details:first-of-type{margin-top:28px}
+.pdp-info details:last-of-type{border-bottom:1px solid var(--line)}
+.pdp-info summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.pdp-info summary::-webkit-details-marker{display:none}
+.pdp-info summary::after{content:"+";font-weight:400;font-size:16px;line-height:1}
+.pdp-info details[open] summary::after{content:"−"}
+.pdp-info details p,.pdp-info details ul{font-size:13px;color:#3c3935;margin-top:10px;line-height:1.6}
+.pdp-info details ul{padding-left:18px}
+.pdp-print{display:flex;align-items:center;gap:14px;margin-top:22px;padding:10px;border:1px solid var(--line);transition:border-color .2s}
+.pdp-print:hover{border-color:var(--black)}
+.pdp-print img{width:92px;aspect-ratio:16/10;object-fit:cover}
+.pdp-print span{font-size:14px;font-weight:500}
+.pdp-print small{display:block;font-size:11px;color:var(--mute);font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+.pdp-more{margin-top:70px;border-top:1px solid var(--line);padding-top:26px}
+.pdp-more .plp-head{align-items:center}
+.pdp .empty{padding:120px 20px}
+@media (max-width:900px){
+  .pdp-grid{grid-template-columns:1fr}
+  .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none}
+  .g-track::-webkit-scrollbar{display:none}
+  .g-item,.g-item:first-child:nth-last-child(odd),.g-item:only-child{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5}
+  .g-dots{display:flex;justify-content:center;gap:8px;padding:12px 0 0}
+  .g-dots button{width:7px;height:7px;border-radius:50%;border:0;background:#ccc;padding:0;cursor:pointer}
+  .g-dots button.on{background:var(--black)}
+  .pdp-info{position:static;padding:22px 16px 10px}
+  .pdp-crumbs{padding:14px 16px}
+}
+.line a.nm{display:block}.line a.nm:hover{text-decoration:underline}.line a.th{display:block}
+
+/* ================= Animación al filtrar ================= */
+.swap-out{opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease}
+.enter{animation:cardIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}.swap-out{transition:none}}
+.tabs button{transition:border-color .3s ease,color .3s ease}.subtabs button{transition:background .3s ease,color .3s ease,border-color .3s ease}
+
+/* ================= Crédito (pie de página) ================= */
+.credit{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 32px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--mute)}
+.credit img{height:17px;width:auto}
+
+/* ================= Existencias ================= */
+.stock-note{font-size:12px;margin-top:10px;color:#8A5A00}
+.stock-note.out{color:#B3261E}
+.line.unavail .th img,.line.unavail .nm,.line.unavail .pr{opacity:.45}
+.line.unavail .pr{text-decoration:line-through}
+.prod.soldout .ph img{filter:grayscale(.7);opacity:.75}
+.prod .tag.tag-out{background:var(--black);color:var(--white);padding:3px 7px}
+.prod .add:disabled{cursor:not-allowed;color:var(--mute);background:rgba(255,255,255,.94)}
+.sizes button.out{color:#b5b0aa;text-decoration:line-through;cursor:not-allowed;background:var(--grey)}
+.stock-msg{font-size:12px;color:#8A5A00;margin-top:10px;min-height:1px}
+#addBtn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ================= Número de prenda (referencia) ================= */
+.g-item{position:relative}
+.ref-tag{position:absolute;left:10px;bottom:10px;z-index:2;font-size:9px;font-weight:600;letter-spacing:.08em;line-height:1;color:var(--black);background:rgba(255,255,255,.82);padding:4px 6px;pointer-events:none}
+.ref-tag:empty{display:none}

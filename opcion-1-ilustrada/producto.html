@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valery Dermesropian</title>
+<meta name="description" content="Resortwear artesanal, ilustrado a mano y hecho en Venezuela. Envíos a todo el mundo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20261128" />
+<script src="aviso.js?v=20261128"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="announce">Envíos a todo el mundo <i class="long" style="font-style:normal"><span>✦</span> Pedidos por WhatsApp <span>✦</span> Hecho a mano en Venezuela</i></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" aria-label="Abrir menú" onclick="openMenu(true)"><span class="lines"><span></span><span></span></span><span class="lbl">Menú</span></button>
+    <a href="index.html" class="mono" aria-label="Inicio"><span class="v">V</span><span class="d">D</span></a>
+    <div class="nav-links nav-right">
+      <a href="colecciones.html">Colecciones</a>
+      <a href="carrito.html" class="keep icon-btn bag-link" aria-label="Ver mi bolsa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" data-bag-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+  <button class="close" onclick="openMenu(false)" aria-label="Cerrar menú">×</button>
+  <span class="script drawer-title">Valery Dermesropian</span>
+  <nav id="menuTree"></nav>
+  <div class="drawer-sub">
+    <a href="index.html#hecho-a-mano">Hecho a mano</a>
+    <a href="index.html#estampados">Los estampados</a>
+    <a href="index.html#rawayana">Rawayana × Valery</a>
+    <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
+  </div>
+</aside>
+
+<main id="top" class="pdp1">
+  <span class="wash" style="width:540px;height:380px;right:-160px;top:40px;background:var(--turq-soft);opacity:.45"></span>
+  <span class="wash" style="width:460px;height:320px;left:-180px;top:520px;background:var(--pink);opacity:.3"></span>
+  <div class="wrap" id="pdp">
+    <p class="crumbs" id="crumbs"></p>
+    <div class="pdp1-grid">
+      <div class="pdp1-gallery">
+        <figure class="pdp1-main" id="mainFig"><img id="mainImg" alt=""><span class="ref-tag" id="refTag"></span></figure>
+        <div class="pdp1-thumbs" id="thumbs"></div>
+      </div>
+      <div class="pdp1-info" id="info"></div>
+    </div>
+  </div>
+  <section class="sec" id="more" style="padding-top:60px"></section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="script">Valery Dermesropian</div>
+      <p>Resortwear artesanal, ilustrado a mano y hecho en Venezuela.</p>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <ul><li><a href="colecciones.html">Colecciones</a></li><li><a href="index.html#piezas">Piezas</a></li><li><a href="index.html#abrigos">Chaquetas y sudaderas</a></li><li><a href="index.html#accesorios">Accesorios</a></li></ul>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <ul><li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+    </div>
+    <div>
+      <h4>Cartas desde el taller</h4>
+      <p style="color:rgba(252,248,238,.65);margin-bottom:1rem;font-size:.95rem">Nuevas ilustraciones y fechas de pop-ups, primero en tu correo.</p>
+      <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='¡Listo!'">
+        <input type="email" placeholder="tu correo" required /><button>Suscribirme</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Valery Dermesropian · Prototipo de diseño</span>
+    <span><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@valerydermesropianbrand" target="_blank" rel="noopener">TikTok</a></span>
+  </div>
+  <div class="wrap credit"><span>Diseño y desarrollo:</span><img src="img/anca-logo-light.png" alt="Corporación ANCA" width="57" height="18" /><span>Corporación ANCA · RIF J-50111518-4</span></div>
+  <div class="giant">Valery</div>
+</footer>
+
+<a class="wa" href="https://wa.me/584245365922" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+</a>
+
+<script src="catalog.js?v=20261128"></script>
+<script src="cart.js?v=20261128"></script>
+<script src="inventory.js?v=20261128"></script>
+<script src="menu.js?v=20261128"></script>
+<script src="ui.js?v=20261128"></script>
+<script>
+// espera a que se lea el inventario (Google Sheets) antes de dibujar
+inventoryReady.then(() => {
+  const id = new URLSearchParams(location.search).get('id');
+  const p = PRODUCTS[id];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sectionOf = c => c === 'abrigos' ? 'abrigos' : c === 'acc' ? 'accesorios' : 'piezas';
+
+  if (!p) {
+    document.getElementById('pdp').innerHTML = `<div class="empty" style="margin:60px 0"><span class="script">Pieza no encontrada</span><p>Puede que ya no esté disponible.</p><a href="index.html#piezas" class="btn solid">Ver piezas</a></div>`;
+  } else {
+    const col = collection(p.col), pr = PRINTS[p.print];
+    const imgs = productImages(id);
+    const ref = refLabel(p);
+    document.getElementById('refTag').textContent = ref;
+    document.getElementById('refTag').hidden = !ref;
+    document.title = `${p.name} · Valery Dermesropian`;
+    const sub = p.sub && subName(p.cat, p.sub);
+    document.getElementById('crumbs').innerHTML =
+      `<a href="index.html">Inicio</a> · <a href="index.html?cat=${p.cat}#${sectionOf(p.cat)}">${catName(p.cat)}</a>` +
+      (sub ? ` · <a href="index.html?cat=${p.cat}&sub=${p.sub}#${sectionOf(p.cat)}">${sub}</a>` : '') + ` · <b>${esc(p.name)}</b>`;
+
+    // galería: foto grande + miniaturas
+    const mainImg = document.getElementById('mainImg'), mainFig = document.getElementById('mainFig');
+    function show(i) {
+      mainImg.src = imgs[i]; mainImg.alt = `${p.name} · foto ${i + 1}`;
+      mainFig.classList.toggle('mock', imgs[i].includes('/mk/'));
+      document.querySelectorAll('#thumbs button').forEach((b, k) => b.classList.toggle('on', k === i));
+    }
+    document.getElementById('thumbs').innerHTML = imgs.length > 1
+      ? imgs.map((src, i) => `<button type="button" class="${src.includes('/mk/') ? 'mock' : ''}" aria-label="Ver foto ${i + 1}"><img src="${src}" alt=""></button>`).join('') : '';
+    document.getElementById('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show([...b.parentNode.children].indexOf(b)); });
+    show(0);
+
+    const [first, ...rest] = p.name.split(' ');
+    document.getElementById('info').innerHTML = `
+      <p class="eyebrow">${col.name} · ${col.season}</p>
+      <h1>${esc(first)} <em>${esc(rest.join(' '))}</em></h1>
+      <p class="pdp1-price">${money(p.price)}</p>
+      <p class="pdp1-desc">${esc(productDescription(id))}</p>
+      <div class="pdp1-block">
+        <p class="pdp1-label">Talla ${p.sizes ? '<span id="sizeLbl">· elige una</span>' : ''}</p>
+        ${p.sizes ? `<div class="pdp1-sizes" id="sizes">${SIZES.map(s => { const o = stockOf(id, s) === 0; return `<button type="button" data-s="${s}" ${o ? 'disabled class="out" title="Agotada"' : ''}>${s}</button>`; }).join('')}</div>`
+                  : `<div class="pdp1-sizes"><button type="button" class="on" disabled>Única</button></div>`}
+      </div>
+      <p class="stock-msg" id="stockMsg"></p>
+      <div class="pdp1-buy">
+        <div class="qty" role="group" aria-label="Cantidad"><button type="button" id="qMinus" aria-label="Restar uno">−</button><span id="q">1</span><button type="button" id="qPlus" aria-label="Sumar uno">+</button></div>
+        <button type="button" class="btn solid" id="addBtn">Añadir a la bolsa</button>
+      </div>
+      <p class="pdp1-err" id="err">Elige tu talla para añadirla a la bolsa.</p>
+      <a class="link-arrow pdp1-wa" id="waAsk" target="_blank" rel="noopener">Preguntar por WhatsApp →</a>
+      <ul class="pdp1-details">
+        ${ref ? `<li><span>Referencia</span><span>${ref}</span></li>` : ''}
+        <li><span>Estampado</span><span>${pr ? pr.name : ''} · ilustración original</span></li>
+        <li><span>Colección</span><span><a href="colecciones.html#${col.key}">${col.name}</a></span></li>
+        <li><span>Tallas</span><span>${p.sizes ? 'XS a XL' : 'Única'}</span></li>
+        <li><span>Hecho en</span><span>Venezuela</span></li>
+        <li><span>Envíos</span><span>A todo el mundo · se confirman por WhatsApp</span></li>
+      </ul>
+      ${pr ? `<a class="pc pdp1-print" href="colecciones.html#${col.key}"><img src="${pr.img}" alt="Ilustración ${pr.name}"><figcaption class="script">${pr.name}</figcaption></a>` : ''}`;
+
+    let size = '', qty = 1;
+    const wa = document.getElementById('waAsk');
+    const setWa = () => wa.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(`¡Hola, Valery! Me interesa esta pieza: ${p.name} (${p.detail})${size ? ` · Talla ${size}` : ''} · ${money(p.price)}`)}`;
+    setWa();
+    if (isSoldOut(id)) {
+      const b = document.getElementById('addBtn'); b.disabled = true; b.textContent = 'Agotado';
+      wa.textContent = 'Avísame cuando vuelva';
+      wa.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(`¡Hola, Valery! ¿Me avisas cuando vuelva a estar disponible: ${p.name} (${p.detail})?`)}`;
+    }
+    document.getElementById('sizes')?.addEventListener('click', e => {
+      const b = e.target.closest('button[data-s]'); if (!b) return;
+      size = b.dataset.s; document.querySelectorAll('#sizes button').forEach(x => x.classList.toggle('on', x === b));
+      document.getElementById('sizeLbl').textContent = `· ${size}`;
+      document.getElementById('err').classList.remove('on'); setWa(); stockMsg();
+    });
+    document.getElementById('qMinus').onclick = () => { qty = Math.max(1, qty - 1); document.getElementById('q').textContent = qty; };
+    const maxQty = () => stockOf(id, p.sizes ? (size || null) : null);
+    const stockMsg = () => {
+      const el = document.getElementById('stockMsg'), n = maxQty();
+      if (isSoldOut(id)) el.textContent = 'Agotado por ahora. Escríbenos por WhatsApp y te avisamos cuando vuelva.';
+      else if ((size || !p.sizes) && n <= 3) el.textContent = n === 1 ? '¡Última unidad!' : `¡Quedan ${n}!`;
+      else el.textContent = '';
+      if (qty > n && n > 0) { qty = n; document.getElementById('q').textContent = qty; }
+    };
+    document.getElementById('qPlus').onclick = () => { qty = Math.min(20, Math.max(1, maxQty()), qty + 1); document.getElementById('q').textContent = qty; };
+    document.getElementById('addBtn').onclick = e => {
+      const sz = document.getElementById('sizes');
+      if (p.sizes && !size) { document.getElementById('err').classList.add('on'); sz.classList.add('shake'); setTimeout(() => sz.classList.remove('shake'), 500); return; }
+      if (!addToCart(id, size || null, qty)) return;
+      e.target.textContent = 'Añadido ✓'; setTimeout(() => e.target.textContent = 'Añadir a la bolsa', 1600);
+    };
+
+    stockMsg();
+    const same = productsWhere({ col: p.col }).filter(([k]) => k !== id)
+      .sort((a, b) => hasModelPhoto(b[0]) - hasModelPhoto(a[0])).slice(0, 3);
+    document.getElementById('more').innerHTML = same.length ? `
+      <div class="wrap">
+        <div class="sec-head"><div><p class="eyebrow">De la misma colección</p><h2>Completa <em>el look</em></h2></div>
+          <a class="link-arrow" href="colecciones.html#${col.key}">Ver ${col.name} →</a></div>
+        <div class="acc-grid">${same.map(([k, q]) => accCard(k, q)).join('')}</div>
+      </div>` : '';
+  }
+});
+</script>
+</body>
+</html>

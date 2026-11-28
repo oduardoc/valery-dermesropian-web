@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Valery Dermesropian · Resortwear hecho en Venezuela</title>
 <meta name="description" content="Resortwear artesanal, ilustrado a mano y hecho en Venezuela. Trajes de baño, tejidos con mostacilla y accesorios. Envíos a todo el mundo." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261128" />
+<script src="aviso.js?v=20261128"></script>
 </head>
 <body>
 
@@ -49,6 +51,7 @@
   <div class="sub">
     <a href="#hecho-a-mano" onclick="openMenu(false)">Hecho a mano</a>
     <a href="#estampados" onclick="openMenu(false)">Los estampados</a>
+    <a href="#rawayana" onclick="openMenu(false)">Rawayana × Valery</a>
     <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
   </div>
   <div class="drawer-foot">Envíos a todo el mundo · Pedidos por WhatsApp</div>
@@ -74,7 +77,7 @@
 <section class="hero">
   <img src="img/hero.jpg" alt="Modelo con traje de baño estampado sentada frente al mar de Los Roques" />
   <div class="txt">
-    <h1>Venezuela, pintada a mano</h1>
+    <h1>Venezuela, ilustrada a mano</h1>
     <p>Resortwear artesanal · Colección Los Roques &amp; Canaima</p>
     <a href="#piezas" class="u-link">Comprar ahora</a>
   </div>
@@ -82,7 +85,7 @@
 
 <section class="statement">
   <span class="label">Valery Dermesropian</span>
-  <p>Cada colección empieza como una acuarela de un lugar de Venezuela o del Caribe, y termina en trajes de baño, tejidos con mostacilla y ropa de playa hechos a mano.</p>
+  <p>Cada colección empieza como una ilustración de un lugar de Venezuela o del Caribe, y termina en trajes de baño, tejidos con mostacilla y ropa de playa hechos a mano.</p>
 </section>
 
 <section class="split">
@@ -125,6 +128,17 @@
   </div>
 </section>
 
+<section class="feature" id="rawayana">
+  <div class="im"><img src="img/rawayana.jpg" alt="Beto, de Rawayana, en el escenario con un outfit diseñado por Valery Dermesropian" loading="lazy" /></div>
+  <div class="txt">
+    <span class="label">Como se ha visto en</span>
+    <h2>El sueño</h2>
+    <blockquote>“Hay sueños que uno ni siquiera se atreve a decir en voz alta… y un día, terminas viendo a <b>Rawayana</b> usar tu trabajo frente a miles de personas.”</blockquote>
+    <p>Valery diseñó el outfit que Beto, de Rawayana, llevó sobre el escenario: una pieza hecha a mano, del taller a un concierto frente a miles de personas.</p>
+    <a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener" class="u-link">Ver en Instagram</a>
+  </div>
+</section>
+
 <section class="cats">
   <h2>Colecciones</h2>
   <div class="cat-row" id="colRow"></div>
@@ -132,11 +146,11 @@
 </section>
 
 <section class="banner" id="estampados">
-  <img src="img/print-venezuela.jpg" alt="Ilustración en acuarela de Venezuela" loading="lazy" />
+  <img src="img/print-venezuela.jpg" alt="Ilustración de Venezuela" loading="lazy" />
   <div class="txt">
     <span class="label">Los estampados</span>
-    <h2>Todo empieza en una acuarela</h2>
-    <p>Mérida, el Ávila, Choroní, Tucacas, Los Roques. Cada estampado es una ilustración original pintada a mano.</p>
+    <h2>Del boceto a la tela</h2>
+    <p>Mérida, el Ávila, Choroní, Tucacas, Los Roques. Cada estampado es una ilustración original de Valery.</p>
     <a href="colecciones.html#venezuela" class="u-link">Ver la colección Venezuela</a>
   </div>
 </section>
@@ -146,7 +160,7 @@
   <div class="txt">
     <span class="label" style="color:var(--mute)">Piezas a medida</span>
     <h2>Una ilustración solo tuya</h2>
-    <p>Un lugar que te importa, una fecha especial o un regalo. Lo pintamos y lo convertimos en una pieza única, en tu talla y con tus colores.</p>
+    <p>Un lugar que te importa, una fecha especial o un regalo. Lo ilustramos y lo convertimos en una pieza única, en tu talla y con tus colores.</p>
     <ol class="steps">
       <li><b>01</b> Nos cuentas tu idea por WhatsApp</li>
       <li><b>02</b> Te enviamos una propuesta y un tiempo estimado</li>
@@ -181,9 +195,6 @@
       <h4>Ayuda</h4>
       <ul>
         <li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">Contacto por WhatsApp</a></li>
-        <li><a href="#">Envíos internacionales</a></li>
-        <li><a href="#">Guía de tallas</a></li>
-        <li><a href="#">Cuidado de las prendas</a></li>
       </ul>
     </div>
     <div>
@@ -207,12 +218,14 @@
     <span class="logo">Valery Dermesropian</span>
     <small>© 2026 · Prototipo de diseño</small>
   </div>
+  <div class="credit"><span>Diseño y desarrollo:</span><img src="img/anca-logo.png" alt="Corporación ANCA" width="54" height="17" /><span>Corporación ANCA · RIF J-50111518-4</span></div>
 </footer>
 
-<script src="catalog.js"></script>
-<script src="cart.js"></script>
-<script src="menu.js"></script>
-<script src="ui.js"></script>
+<script src="catalog.js?v=20261128"></script>
+<script src="cart.js?v=20261128"></script>
+<script src="inventory.js?v=20261128"></script>
+<script src="menu.js?v=20261128"></script>
+<script src="ui.js?v=20261128"></script>
 <script>
   /* Header transparente sobre la portada */
   const head = document.getElementById('head');
@@ -240,8 +253,9 @@
   const tabs = document.getElementById('tabs'), subtabs = document.getElementById('subtabs');
   tabs.innerHTML = `<button data-f="all">Todo</button>` + CATEGORIES.map(c => `<button data-f="${c.key}">${c.name}</button>`).join('');
 
-  function render(){
+  function render(animate = false){
     const list = productsWhere(state);
+    const prevCat = subtabs.dataset.cat;
     const title = state.q ? `Búsqueda: “${state.q}”`
                 : state.sub ? subName(state.cat, state.sub)
                 : state.cat === 'all' ? 'Lo nuevo' : catName(state.cat);
@@ -252,19 +266,26 @@
     const c = CATEGORIES.find(c => c.key === state.cat);
     subtabs.innerHTML = c && c.subs ? [`<button data-s="" class="${state.sub ? '' : 'on'}">Todo</button>`, ...c.subs.map(s => `<button data-s="${s.key}" class="${state.sub === s.key ? 'on' : ''}">${s.name}</button>`)].join('') : '';
     subtabs.classList.toggle('on', !!(c && c.subs));
-    document.getElementById('grid').innerHTML = list.slice(0, state.shown).map(([id, p]) => prodCard(id, p)).join('');
+    subtabs.dataset.cat = state.cat;
+    if (animate && c && c.subs && prevCat !== state.cat) animateIn(subtabs);   // las sub-pestañas entran suave
+    const grid = document.getElementById('grid');
+    const draw = () => { grid.innerHTML = list.slice(0, state.shown).map(([id, p]) => prodCard(id, p)).join(''); };
+    animate ? swapGrid(grid, draw) : draw();
     document.getElementById('noResults').classList.toggle('on', list.length === 0);
     const left = list.length - state.shown;
     const more = document.getElementById('moreBtn');
     more.parentElement.style.display = left > 0 ? '' : 'none';
     more.textContent = `Ver más productos (${left})`;
   }
-  function setFilter(cat, sub = ''){ Object.assign(state, { cat, sub, q:'', shown:PAGE }); document.getElementById('q').value = ''; render(); }
+  function setFilter(cat, sub = ''){
+    if (cat === state.cat && sub === state.sub && !state.q) return;
+    Object.assign(state, { cat, sub, q:'', shown:PAGE }); document.getElementById('q').value = ''; render(true);
+  }
   window.onMenuFilter = (cat, sub) => { setFilter(cat, sub); document.getElementById('piezas').scrollIntoView({behavior:'smooth'}); };
 
   tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
   subtabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(state.cat, b.dataset.s); });
-  document.getElementById('moreBtn').addEventListener('click', () => { state.shown += PAGE; render(); });
+  document.getElementById('moreBtn').addEventListener('click', () => { const prev = state.shown; state.shown += PAGE; render(); animateIn(document.getElementById('grid'), prev); });
   document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.go)));
   document.getElementById('q').addEventListener('input', e => { Object.assign(state, { cat:'all', sub:'', q:e.target.value.trim(), shown:PAGE }); render(); });
   document.querySelectorAll('.search .hint button').forEach(b => b.addEventListener('click', () => {
@@ -277,6 +298,7 @@
     `<a href="colecciones.html#${c.key}"><div class="im"><img src="${c.tile}" alt="" loading="lazy"></div><span>${c.name}</span><small>${c.season}</small></a>`).join('');
 
   /* Filtro desde la URL (?cat=acc&sub=pareo) */
+  inventoryReady.then(() => {
   const f = filterFromUrl();
   Object.assign(state, f); if (f.q) document.getElementById('q').value = f.q;
   render();
@@ -285,6 +307,7 @@
     const go = () => document.getElementById('piezas').scrollIntoView({ behavior: 'instant' });
     go(); addEventListener('load', go);
   }
+  });
 </script>
 </body>
 </html>

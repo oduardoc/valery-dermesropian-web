@@ -31,22 +31,37 @@ function saveCart(cart) {
 }
 function lineKey(id, size) { return `${id}__${size || "U"}`; }
 
+/* existencias (inventory.js); sin inventario todo está disponible */
+const hasStockInfo = () => typeof stockOf === "function";
+function lineMax(l) {
+  if (!hasStockInfo()) return Infinity;
+  const p = PRODUCTS[l.id]; if (!p) return 0;
+  return stockOf(l.id, p.sizes ? (l.size || null) : null);
+}
+function lineQty(l) { return Math.min(l.qty, lineMax(l)); }   // lo que realmente se puede pedir
+
 function addToCart(id, size = null, qty = 1) {
   const p = PRODUCTS[id];
-  if (!p) return;
+  if (!p) return false;
+  if (hasStockInfo() && isSoldOut(id)) { showToast(`${p.name} está agotado`); return false; }
   const s = p.sizes ? (size || "") : "Única";
   const cart = getCart();
   const key = lineKey(id, s);
   const line = cart.find(l => l.key === key);
-  if (line) line.qty += qty; else cart.push({ key, id, size: s, qty });
+  const max = hasStockInfo() ? stockOf(id, p.sizes ? (size || null) : null) : Infinity;
+  const have = line ? line.qty : 0;
+  const add = Math.min(qty, max - have);
+  if (add <= 0) { showToast(max === 0 ? `Talla ${s} agotada` : `Ya tienes en tu bolsa todas las unidades disponibles (${max})`); return false; }
+  if (line) line.qty += add; else cart.push({ key, id, size: s, qty: add });
   saveCart(cart);
-  showToast(`${p.name} se añadió a tu bolsa`);
+  showToast(add < qty ? `Solo quedaban ${add} · añadidas a tu bolsa` : `${p.name} se añadió a tu bolsa`);
+  return true;
 }
 function setQty(key, qty) {
   let cart = getCart();
   const line = cart.find(l => l.key === key);
   if (!line) return;
-  line.qty = Math.max(0, Math.min(20, qty));
+  line.qty = Math.max(0, Math.min(20, lineMax(line), qty));
   cart = cart.filter(l => l.qty > 0);
   saveCart(cart);
 }
@@ -64,7 +79,7 @@ function removeLine(key) { saveCart(getCart().filter(l => l.key !== key)); }
 function clearCart() { saveCart([]); }
 
 function cartCount() { return getCart().reduce((a, l) => a + l.qty, 0); }
-function cartTotal() { return getCart().reduce((a, l) => a + PRODUCTS[l.id].price * l.qty, 0); }
+function cartTotal() { return getCart().reduce((a, l) => a + PRODUCTS[l.id].price * lineQty(l), 0); }
 
 function updateBagCount() {
   const n = cartCount();
@@ -76,11 +91,11 @@ function updateBagCount() {
 
 /* WhatsApp order message */
 function buildOrderMessage(customer = {}) {
-  const cart = getCart();
+  const cart = getCart().filter(l => lineQty(l) > 0);          // lo agotado no se envía
   const lines = cart.map((l, i) => {
-    const p = PRODUCTS[l.id];
+    const p = PRODUCTS[l.id], q = lineQty(l);
     const talla = p.sizes ? `Talla ${l.size || "por confirmar"}` : "Talla única";
-    return `${i + 1}. ${p.name} (${p.detail})\n   ${talla} · Cant. ${l.qty} · ${money(p.price * l.qty)}`;
+    return `${i + 1}. ${p.name}${p.ref ? ` [${refLabel(p)}]` : ""} (${p.detail})\n   ${talla} · Cant. ${q} · ${money(p.price * q)}`;
   });
   let msg = `¡Hola, Valery! Quiero hacer este pedido desde la web:\n\n${lines.join("\n")}\n\n*Total: ${money(cartTotal())}*`;
   msg += `\n(Envío por confirmar)`;
@@ -89,6 +104,7 @@ function buildOrderMessage(customer = {}) {
   if (customer.place) extra.push(`Ciudad / país: ${customer.place}`);
   if (customer.notes) extra.push(`Notas: ${customer.notes}`);
   if (extra.length) msg += `\n\n${extra.join("\n")}`;
+  if (window.SITE_TEST_MODE) msg = "(Pedido desde la VERSIÓN DE PRUEBA de la web · precios de ejemplo)" + String.fromCharCode(10, 10) + msg;
   return msg;
 }
 function buildWhatsAppUrl(customer) {

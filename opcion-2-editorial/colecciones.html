@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Colecciones · Valery Dermesropian</title>
 <meta name="description" content="Las colecciones de Valery Dermesropian: Margarita & Tucacas, Los Roques & Canaima, Caribe & Postcard y Venezuela." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261128" />
+<script src="aviso.js?v=20261128"></script>
 </head>
 <body class="page-collections">
 
@@ -42,6 +44,7 @@
   <div class="sub">
     <a href="index.html#hecho-a-mano">Hecho a mano</a>
     <a href="index.html#estampados">Los estampados</a>
+    <a href="index.html#rawayana">Rawayana × Valery</a>
     <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
   </div>
   <div class="drawer-foot">Envíos a todo el mundo · Pedidos por WhatsApp</div>
@@ -51,7 +54,7 @@
   <section class="col-intro">
     <p class="crumbs"><a href="index.html">Inicio</a> / <b>Colecciones</b></p>
     <h1>Colecciones</h1>
-    <p>Cada temporada nace de un viaje: un lugar de Venezuela o del Caribe pintado en acuarela y convertido en piezas para la playa.</p>
+    <p>Cada temporada nace de un viaje: un lugar de Venezuela o del Caribe ilustrado a mano y convertido en piezas para la playa.</p>
   </section>
 
   <nav class="col-nav" id="colNav" aria-label="Colecciones"></nav>
@@ -67,18 +70,22 @@
 
 <footer>
   <div class="foot">
-    <div><h4>Ayuda</h4><ul><li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">Contacto por WhatsApp</a></li><li><a href="#">Envíos internacionales</a></li><li><a href="#">Guía de tallas</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="https://wa.me/584245365922" target="_blank" rel="noopener">Contacto por WhatsApp</a></li></ul></div>
     <div><h4>Tienda</h4><ul><li><a href="index.html?cat=all#piezas">Lo nuevo</a></li><li><a href="index.html?cat=abrigos#piezas">Chaquetas y sudaderas</a></li><li><a href="index.html?cat=acc#piezas">Accesorios</a></li></ul></div>
     <div><h4>Síguenos</h4><ul><li><a href="https://www.instagram.com/valerydermesropian/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@valerydermesropianbrand" target="_blank" rel="noopener">TikTok</a></li></ul></div>
   </div>
   <div class="foot-base"><span class="logo">Valery Dermesropian</span><small>© 2026 · Prototipo de diseño</small></div>
+  <div class="credit"><span>Diseño y desarrollo:</span><img src="img/anca-logo.png" alt="Corporación ANCA" width="54" height="17" /><span>Corporación ANCA · RIF J-50111518-4</span></div>
 </footer>
 
-<script src="catalog.js"></script>
-<script src="cart.js"></script>
-<script src="menu.js"></script>
-<script src="ui.js"></script>
+<script src="catalog.js?v=20261128"></script>
+<script src="cart.js?v=20261128"></script>
+<script src="inventory.js?v=20261128"></script>
+<script src="menu.js?v=20261128"></script>
+<script src="ui.js?v=20261128"></script>
 <script>
+// espera a que se lea el inventario (Google Sheets) antes de dibujar
+inventoryReady.then(() => {
   const SHOW = 8;
   document.getElementById('colNav').innerHTML = COLLECTIONS.map(c => `<a href="#${c.key}" data-k="${c.key}">${c.name}</a>`).join('');
 
@@ -112,7 +119,9 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-more]'); if (!b) return;
     const k = b.dataset.more;
-    document.querySelector(`.grid[data-col="${k}"]`).innerHTML = productsWhere({ col: k }).map(([id, p]) => prodCard(id, p)).join('');
+    const g = document.querySelector(`.grid[data-col="${k}"]`);
+    g.innerHTML = productsWhere({ col: k }).map(([id, p]) => prodCard(id, p)).join('');
+    animateIn(g, SHOW);
     b.parentElement.remove();
   });
 
@@ -124,6 +133,7 @@
 
   // al llegar con #margarita, #roques… (el contenido se dibuja con JS)
   if (location.hash) { const t = document.querySelector(location.hash); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
+});
 </script>
 </body>
 </html>

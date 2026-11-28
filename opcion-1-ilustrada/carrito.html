@@ -2,12 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tu bolsa · Valery Dermesropian</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261128" />
+<script src="aviso.js?v=20261128"></script>
 </head>
 <body>
 
@@ -21,7 +23,7 @@
   </defs>
 </svg>
 
-<div class="announce">Envíos a todo el mundo <i class="long" style="font-style:normal"><span>✦</span> Piezas a medida <span>✦</span> Hecho a mano en Venezuela</i></div>
+<div class="announce">Envíos a todo el mundo <i class="long" style="font-style:normal"><span>✦</span> Pedidos por WhatsApp <span>✦</span> Hecho a mano en Venezuela</i></div>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -45,6 +47,7 @@
   <div class="drawer-sub">
     <a href="index.html#hecho-a-mano">Hecho a mano</a>
     <a href="index.html#estampados">Los estampados</a>
+    <a href="index.html#rawayana">Rawayana × Valery</a>
     <a href="carrito.html">Mi bolsa (<span data-bag-count>0</span>)</a>
   </div>
 </aside>
@@ -72,7 +75,7 @@
     </div>
     <div>
       <h4>Tienda</h4>
-      <ul><li><a href="index.html#colecciones">Colecciones</a></li><li><a href="index.html#piezas">Piezas</a></li><li><a href="index.html#accesorios">Accesorios</a></li><li><a href="index.html#a-medida">A medida</a></li></ul>
+      <ul><li><a href="index.html#colecciones">Colecciones</a></li><li><a href="index.html#piezas">Piezas</a></li><li><a href="index.html#accesorios">Accesorios</a></li></ul>
     </div>
     <div>
       <h4>Cómo comprar</h4>
@@ -86,12 +89,14 @@
   <div class="wrap foot-bottom">
     <span>© 2026 Valery Dermesropian · Prototipo de diseño</span>
   </div>
+  <div class="wrap credit"><span>Diseño y desarrollo:</span><img src="img/anca-logo-light.png" alt="Corporación ANCA" width="57" height="18" /><span>Corporación ANCA · RIF J-50111518-4</span></div>
   <div class="giant">Valery</div>
 </footer>
 
-<script src="catalog.js"></script>
-<script src="cart.js"></script>
-<script src="menu.js"></script>
+<script src="catalog.js?v=20261128"></script>
+<script src="cart.js?v=20261128"></script>
+<script src="inventory.js?v=20261128"></script>
+<script src="menu.js?v=20261128"></script>
 <script>
 
   const root = document.getElementById('cartRoot');
@@ -100,6 +105,9 @@
   const customer = { name:'', place:'', notes:'' };
 
   function render(){
+    // si alguien pidió más de lo que hay, ajusta la cantidad (una línea a la vez)
+    const over = getCart().find(l => { const m = lineMax(l); return m > 0 && l.qty > m; });
+    if (over) { setQty(over.key, lineMax(over)); return; }
     const cart = getCart();
     if (!cart.length){
       root.innerHTML = `
@@ -113,18 +121,21 @@
     const lines = cart.map(l => {
       const p = PRODUCTS[l.id];
       const isMock = !!p.mock;
+      const max = lineMax(l), q = lineQty(l);
+      const note = max === 0 ? `<p class="stock-note out">${p.sizes && l.size ? `Talla ${l.size} agotada` : 'Agotada'} · no se incluirá en el pedido</p>`
+                 : (max <= 2 ? `<p class="stock-note low">${max === 1 ? '¡Última unidad!' : `¡Últimas ${max} unidades!`}</p>` : '');
       const sizeCtrl = p.sizes
         ? `<select class="size-sel ${l.size ? '' : 'missing'}" data-key="${esc(l.key)}" aria-label="Talla de ${esc(p.name)}">
              <option value="" ${l.size ? '' : 'selected'} disabled>Elegir talla</option>
-             ${SIZES.map(s => `<option ${s === l.size ? 'selected' : ''}>${s}</option>`).join('')}
+             ${SIZES.map(s => { const out = hasStockInfo() && stockOf(l.id, s) === 0; return `<option value="${s}" ${s === l.size ? 'selected' : ''} ${out && s !== l.size ? 'disabled' : ''}>${s}${out ? ' · agotada' : ''}</option>`; }).join('')}
            </select>`
         : `<span class="size-fixed">Talla única</span>`;
       return `
-        <article class="line">
-          <div class="thumb ${isMock ? 'contain' : ''}"><img src="${p.img}" alt="${esc(p.name)}"></div>
+        <article class="line ${max === 0 ? 'unavail' : ''}">
+          <a class="thumb ${isMock ? 'contain' : ''}" href="producto.html?id=${encodeURIComponent(l.id)}"><img src="${p.img}" alt="${esc(p.name)}"></a>
           <div>
-            <h3>${esc(p.name)}</h3>
-            <p class="detail">${esc(p.detail)}</p>
+            <h3><a href="producto.html?id=${encodeURIComponent(l.id)}">${esc(p.name)}</a></h3>
+            <p class="detail">${esc(p.detail)}${p.ref ? ` · ${refLabel(p)}` : ''}</p>
             <div class="controls">
               ${sizeCtrl}
               <div class="qty" role="group" aria-label="Cantidad">
@@ -134,8 +145,9 @@
               </div>
               <button type="button" class="remove" data-rm="${esc(l.key)}">Quitar</button>
             </div>
+            ${note}
           </div>
-          <div class="line-price">${money(p.price * l.qty)}${l.qty > 1 ? `<span class="unit">${money(p.price)} c/u</span>` : ''}</div>
+          <div class="line-price">${money(p.price * (max === 0 ? l.qty : q))}${q > 1 ? `<span class="unit">${money(p.price)} c/u</span>` : ''}</div>
         </article>`;
     }).join('');
 
@@ -195,8 +207,10 @@
   });
 
   function sendOrder(){
-    const missing = getCart().filter(l => PRODUCTS[l.id].sizes && !l.size);
+    const missing = getCart().filter(l => PRODUCTS[l.id].sizes && !l.size && lineMax(l) > 0);
     const err = document.getElementById('sumError');
+    if (!getCart().some(l => lineQty(l) > 0)) { err.textContent = 'Las piezas de tu bolsa están agotadas.'; err.classList.add('show'); return; }
+    err.textContent = 'Elige la talla de cada pieza antes de enviar.';
     if (missing.length){
       err.classList.add('show');
       const first = root.querySelector('.size-sel.missing');
@@ -211,7 +225,7 @@
   }
 
   document.addEventListener('cart:change', render);
-  render();
+  inventoryReady.then(render);
 </script>
 </body>
 </html>
