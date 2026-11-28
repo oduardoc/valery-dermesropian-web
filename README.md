@@ -2,6 +2,8 @@
 
 Dos prototipos de tienda online para la marca de resortwear **Valery Dermesropian**.
 
+**Ver en línea:** <https://oduardoc.github.io/valery-dermesropian-web/> (versión de prueba, no aparece en buscadores)
+
 | Opción | Carpeta | Estilo |
 |---|---|---|
 | 1 · Ilustrada | [`opcion-1-ilustrada/`](opcion-1-ilustrada/index.html) | Cálida y artesanal: papel crema, manchas de color, tipografía caligráfica. |
